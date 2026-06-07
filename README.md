@@ -1,2 +1,2 @@
-# Test-tepo
+# Test-repo
 First test repository
