@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Health Index</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px;
+         padding: 0 1rem; color: #1a1a1a; background: #fafafa; }
+  h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+  .sub { color: #666; font-size: .9rem; margin-bottom: 1.5rem; }
+  .cards { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .card { background: #fff; border: 1px solid #e2e2e2; border-radius: 10px;
+          padding: 1rem 1.25rem; min-width: 150px; }
+  .card .label { font-size: .8rem; color: #666; text-transform: uppercase;
+                 letter-spacing: .05em; }
+  .card .value { font-size: 2rem; font-weight: 650; }
+  .card .note { font-size: .8rem; color: #888; }
+  canvas { background: #fff; border: 1px solid #e2e2e2; border-radius: 10px;
+           width: 100%; }
+  .foot { color: #888; font-size: .8rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Arc Health Index</h1>
+<div class="sub">Daily 0–100 composite of Arc chain growth/health.
+  Complete UTC days only; provisional prints are never shown as confirmed.</div>
+<div class="cards" id="cards"></div>
+<canvas id="chart" width="840" height="340"></canvas>
+<div class="foot">Components: Capital (TVL + USDC supply, 30d ratio) ·
+  Activity (DEX volume, 7d vs prior-30d) · Monetization (fees, 7d vs
+  prior-30d). Source: DefiLlama public API. Methodology in
+  <code>docs/arc-studio-package.md</code>.</div>
+<script>
+fetch('../data/arc_index.json').then(r => r.json()).then(({points}) => {
+  const last = points[points.length - 1];
+  const cards = [
+    ['Composite', last.composite, last.date + ' (complete UTC day)'],
+    ['Capital', last.capital, 'TVL + USDC supply'],
+    ['Activity', last.activity, 'DEX volume'],
+    ['Monetization', last.monetization, 'protocol fees'],
+  ];
+  document.getElementById('cards').innerHTML = cards.map(([l, v, n]) =>
+    `<div class="card"><div class="label">${l}</div>
+     <div class="value">${v.toFixed(1)}</div><div class="note">${n}</div></div>`
+  ).join('');
+
+  const c = document.getElementById('chart'), ctx = c.getContext('2d');
+  const W = c.width, H = c.height, pad = 36;
+  const series = [
+    ['composite', '#2563eb', 2.5], ['capital', '#059669', 1.2],
+    ['activity', '#d97706', 1.2], ['monetization', '#9333ea', 1.2],
+  ];
+  ctx.strokeStyle = '#ddd'; ctx.fillStyle = '#888'; ctx.font = '11px system-ui';
+  [0, 25, 50, 75, 100].forEach(y => {
+    const py = H - pad - (H - 2 * pad) * y / 100;
+    ctx.beginPath(); ctx.moveTo(pad, py); ctx.lineTo(W - 8, py); ctx.stroke();
+    ctx.fillText(y, 8, py + 3);
+  });
+  series.forEach(([key, color, width]) => {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+    points.forEach((p, i) => {
+      const x = pad + (W - pad - 12) * i / (points.length - 1);
+      const y = H - pad - (H - 2 * pad) * p[key] / 100;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+    ctx.stroke();
+  });
+  ctx.fillStyle = '#888';
+  ctx.fillText(points[0].date, pad, H - 12);
+  const lastDate = points[points.length - 1].date;
+  ctx.fillText(lastDate, W - 12 - ctx.measureText(lastDate).width, H - 12);
+});
+</script>
+</body>
+</html>
