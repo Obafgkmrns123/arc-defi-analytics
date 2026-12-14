@@ -70,3 +70,23 @@ window) and carries no activity signal; OP daa has incentive-scale
 spikes (402k on 2026-11-09 vs ~10-38k typical). Throughput loadings
 robustness: see RESEARCH_LOG.md 2026-12-14 entry and
 test_throughput_loadings.py.
+
+## Isogram Arc block (added 2026-12-14)
+
+`build_isogram.py` -> `isogram_daily.csv` (local): Arc daily tx_count,
+failed tx/rate, usdc_gas_paid, avg gas/tx, contract creations, blocks,
+token transfers, active addresses (distinct senders), 2026-09-28..
+2026-12-13, 77 complete days, no interior gaps (active addresses from
+2026-10-01; failed/blocks/creations null on Sep 28 backfill row).
+Source Isogram (third-party, unaudited, not Circle; open-source RPC
+ingestion). API caps history at 90 days, so the builder archives every
+fetched row in `.cache/isogram/archive.json` (merge-only; complete rows
+never overwritten by partials) plus timestamped raw snapshots -- rerun
+at least every ~90 days or early history is lost. Sep 27 excluded
+(partial/backfill); first usable dlog is Sep 29. tx_count is physical
+but not throughput (no gas-units series); usdc_gas_paid is a
+monetization/physical hybrid. Cross-checks: Dec 13 active 4,937 =
+explorer.arc.io figure; Dec 7 active 6,483 / tx 355,526 vs DefiLlama
+snapshot 6,483 / 355,524; Dec 3 tx 560,730 / gas 5,715 USDC vs Echova
+560.73K / 5.72K. Arc physical loadings: RESEARCH_LOG.md 2026-12-14
+Isogram entry and test_arc_physical_loadings.py.

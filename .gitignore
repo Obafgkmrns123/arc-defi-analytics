@@ -5,3 +5,5 @@ __pycache__/
 panel/.cache/
 panel/growthepie_daily.csv
 panel/growthepie_loadings_results.json
+panel/isogram_daily.csv
+panel/isogram_loadings_results.json

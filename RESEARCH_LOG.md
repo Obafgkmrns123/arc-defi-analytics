@@ -147,3 +147,42 @@ Arc itself would couple more or less in physical terms is untestable
 until an Arc throughput/DAA source exists (own RPC indexing is the
 candidate). Do not quote cross-measure R2 comparisons without this
 caveat.
+
+### 2026-12-14 — Isogram Arc block added; Arc physical loadings
+Rationale: the growthepie entry left Arc untestable in physical units.
+Isogram (github.com/only1angelnath/isogram; Arc Mainnet Microgrants
+project, third-party, unaudited, not Circle) ingests Arc RPC into
+daily rollups served free (isogramapi.onrender.com): tx count, USDC
+gas paid, active senders, blocks, etc. Builder panel/build_isogram.py
+archives all fetched rows locally (merge-only) because the API caps
+history at 90 days; CSV local/regenerable from archive. Coverage
+2026-09-28..2026-12-13 complete days (Sep 27 partial/backfill
+excluded; active addresses from Oct 1). Validation: Dec 13 active
+addresses 4,937 exactly matches explorer.arc.io (via Registrai);
+Dec 7 active 6,483 / tx 355,526 vs DefiLlama snapshot 6,483 /
+355,524; Dec 3 tx 560,730 / gas 5,715 USDC vs Echova complete-day
+560.73K / 5.72K; blocks/day ~171k (0.505s) vs explorer ~0.5s.
+Usable-but-verify; tx count != throughput (no gas-units series), USDC
+gas paid is a monetization/physical hybrid.
+
+Loadings (panel/test_arc_physical_loadings.py; same design, LOO
+factor over 7-chain universe, weekday dummies, NW HAC; window
+2026-09-29..2026-12-12, n=75, active addresses n=72): tx-count R2
+Robinhood 0.79, Base 0.76, Ethereum 0.63, Arbitrum 0.59, Arc 0.46
+(beta 0.95, SE 0.16), Ink 0.15, Optimism 0.14. Gas-fees R2 Arc 0.67
+(beta 0.58, SE 0.04), mid-pack (others 0.58-0.75). Active addresses
+uncoupled everywhere (Arc R2 0.17, beta -0.06 n.s.; max 0.31).
+Block bootstrap (7/14d, 2000 reps): Arc tx beta 95% CI
+[0.61,1.22]/[0.67,1.21], Arc R2 CI [0.24,0.65]/[0.26,0.63],
+Arc-Base beta diff -0.13, CI includes 0 (P(diff>=0) ~0.08).
+
+Current best statement of the claim: Arc is idiosyncratic in USD
+DEX-volume terms like-for-like (R2 0.26 vs 0.71-0.88 same-universe),
+but in physical tx/gas terms it is mid-pack -- more coupled than Ink
+and Optimism, less than Base/Robinhood, and not significantly below
+Base in tx beta. "Uniquely uncoupled chain" is not supported; the
+idiosyncrasy is measure- and window-specific (launch-into-selloff,
+DEX-volume composition), not a chain-wide trait. Caveats: shorter
+window (from Sep 29, post launch-spike), tx mix/spam differs across
+chains, Isogram unaudited. Rolling coupling R2 remains the maturation
+metric to watch; rerun builder before the 90-day cap bites in January.
