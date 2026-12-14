@@ -117,6 +117,35 @@ regime-conditional, and re-estimate as Arc history lengthens. No causal
 claim: LOO β is co-movement; macro coefs are conditional correlations
 with US-close/UTC-day timing slippage.
 
+## Robustness: moving-block bootstrap (2026-12-14)
+
+`bootstrap_loadings.py`: 2,000 circular moving-block resamples of days
+(all chains resampled together, preserving cross-chain correlation and
+within-block serial dependence; leave-own-out factor recomputed each
+draw; seed 20261214), block lengths 7 and 14 days.
+
+Specification note: the bootstrap estimates Arc and Base betas in
+separate regressions, each with its own weekday effects, giving a point
+difference of **−0.159** (Arc 0.636, Base 0.795). The pooled interaction
+spec above constrains weekday effects to be common across chains and
+gives −0.297; part of that larger magnitude is the constraint loading
+Arc's differing weekday pattern onto the interaction. The
+separate-regression difference is the more conservative estimand.
+
+Against that conservative point estimate:
+
+- Block = 7 days: SE(diff) 0.108, 95% percentile CI [−0.50, −0.09],
+  P(diff ≥ 0) = 0.004.
+- Block = 14 days: SE(diff) 0.128, 95% CI [−0.53, −0.04],
+  P(diff ≥ 0) = 0.013.
+
+Bootstrap SEs for the individual betas (Arc 0.10–0.12, Base ~0.03) are
+smaller than the HAC SEs (0.15, 0.04): HAC was the conservative choice
+for Arc, not flattering. Sign and significance of the Arc–Base loading
+gap survive resampling at either block length; the interval is wide, as
+89 days deserves. Honest magnitude: Arc's loading is roughly 0.16–0.30
+below Base's depending on specification.
+
 ## Caveats
 
 - Effective sample ≪ 89: volatility clustering + overlapping weekday
