@@ -53,3 +53,20 @@ confounds the weekday split.
 - Fees are DefiLlama app+chain fees for the chain, not DEX-only.
 - No ETH/BTC returns, gas, or incentive variables yet — next columns to add
   before any regression beyond seasonality.
+
+## growthepie block (added 2026-12-14)
+
+`build_growthepie.py` -> `growthepie_daily.csv` (local, regenerable):
+throughput (Mgas/s), daily active addresses, txcount, chain revenue,
+app revenue, rent paid to L1, onchain profit, median tx cost,
+stablecoin supply, total value secured for Ethereum, Base, Ink,
+Robinhood, Optimism, Arbitrum (Arc not covered by growthepie).
+Complete UTC days through 2026-12-13; near-zero interior gaps (Base
+6-9 missing days in Jun-Jul 2023 launch window; Robinhood app_revenue
+13 gaps). Quirks: throughput is EVM-equivalent gas only; daa uniques
+are period-native (weekly/monthly != sum of daily); Ethereum
+throughput is saturated (~2.52 Mgas/s, sd(dlog) 0.003 in the common
+window) and carries no activity signal; OP daa has incentive-scale
+spikes (402k on 2026-11-09 vs ~10-38k typical). Throughput loadings
+robustness: see RESEARCH_LOG.md 2026-12-14 entry and
+test_throughput_loadings.py.

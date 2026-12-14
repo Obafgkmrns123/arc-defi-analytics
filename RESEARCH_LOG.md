@@ -112,3 +112,38 @@ econometrics of activity determinants with macro covariates,
 common-factor loadings, and idiosyncrasy/regime testing for young
 chains. Literature splits into dashboards (measurement without
 estimation), return prediction, and pool-level microstructure.
+
+### 2026-12-14 — growthepie block added; throughput robustness
+Rationale: USD DEX volume conflates activity with token prices (all
+chains share the ETH-price factor); growthepie throughput (Mgas/s,
+EVM-equivalent gas) is a physical activity measure, and its revenue
+decomposition (chain revenue vs app revenue vs rent paid to L1 vs
+onchain profit) separates who captures the fee. Builder:
+panel/build_growthepie.py (keyless API, CC BY, cached raw JSON,
+complete UTC days; CSV local/regenerable). Coverage: Ethereum (from
+2020), Base (2023-06), Ink (2024-12), Robinhood (2026-06; rent/TVS
+from 2026-04/05), Optimism (2021-11), Arbitrum (2021-05/08); all
+through 2026-12-13, near-zero interior gaps. Arc is NOT in the
+growthepie catalogue (not an Ethereum L2) — this block cannot test
+Arc directly.
+
+Robustness (panel/test_throughput_loadings.py; same design as spec A:
+LOO factor, weekday dummies, NW HAC; window 2026-09-15..2026-12-12,
+n=89; LOO over the six covered chains, USD spec re-estimated on the
+same universe): throughput R2 Base 0.69 (beta 0.76), Arbitrum 0.57
+(1.49), Robinhood 0.65 (0.89), Ink 0.28 (0.64), Optimism 0.07 (0.11,
+n.s.), Ethereum ~0 (throughput saturated at ~2.52 Mgas/s, sd(dlog)
+0.003 — uninformative). USD-volume R2 on same universe: 0.71-0.88.
+DAA loadings weak everywhere (R2 <= 0.34; OP daa spikes to 402k in
+Nov vs ~10-38k typical — incentive/sybil noise).
+
+Verdict: mature-chain coupling is partly denomination/common-price
+factor — physical coupling is materially weaker, and Optimism/Ink
+look idiosyncratic in throughput terms — but Base/Arbitrum/Robinhood
+remain substantially coupled (R2 ~0.6-0.7) without the dollar. The
+Arc USD-volume R2 (0.26) is no longer clearly an outlier against
+physical-measure benchmarks (Ink throughput 0.28, OP 0.07); whether
+Arc itself would couple more or less in physical terms is untestable
+until an Arc throughput/DAA source exists (own RPC indexing is the
+candidate). Do not quote cross-measure R2 comparisons without this
+caveat.
