@@ -1,0 +1,24 @@
+name: Daily Arc Health Index refresh
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 02:30 UTC, after complete-day backfill settles
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute series (complete UTC days only)
+        run: python3 arc_index/update_series.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/arc_index.json
+          git diff --cached --quiet || git commit -m "Daily Arc Health Index refresh"
+          git push
