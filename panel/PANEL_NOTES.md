@@ -1,0 +1,55 @@
+# Chain panel — first build (2026-12-13)
+
+Builder: `build_panel.py` (DefiLlama free endpoints, complete UTC days only).
+Output: `chain_panel.csv`, 10,410 rows, 7 chains (Ethereum, Base, Optimism,
+Arbitrum, Arc, Ink, Robinhood). Columns: date, chain, weekday, TVL (USD),
+DEX volume (USD/day), fees (USD/day), stablecoin supply (USD), and 1-day
+log changes for TVL/volume/fees.
+
+Diagnostics below use data through 2026-12-12; the Dec 13 UTC bucket was
+only ~3.5h past close at build time and is treated as provisional.
+
+## Meaningful sample (first day DEX volume > $1M)
+
+| Chain | From | n days | AC1 log volume (levels) | sd of daily log change | AC1 of log change |
+|---|---|---|---|---|---|
+| Ethereum | 2019-02-23 | 2,850 | 0.989 | 0.39 | -0.19 |
+| Base | 2023-08-01 | 1,230 | 0.969 | 0.34 | -0.15 |
+| Optimism | 2021-11-12 | 1,857 | 0.889 | — | — |
+| Arbitrum | 2021-09-01 | 1,929 | 0.907 | — | — |
+| Ink | 2025-03-04 | 649 | 0.676 | 0.57 | -0.21 |
+| Robinhood | 2026-07-01 | 165 | 0.945 | 0.29 | -0.08 |
+| Arc | 2026-07-29 | 137 | 0.911 | 0.47 | -0.11 |
+
+Levels are near-unit-root everywhere (trend/regime-inflated), so level
+regressions are spurious-regression territory even on Ethereum. Daily log
+*changes* are the usable series: weak negative AC1, strong AC7 on mature
+chains (Base 0.43, Robinhood 0.53 — the weekday cycle), but Arc AC7 is
+-0.07: its weekly cycle has not stabilized / is swamped by launch trend.
+
+## Common factor vs Arc idiosyncrasy
+
+Correlation of daily log volume changes, 2026-09-15 to 2026-12-12 (89 obs,
+Arc's >$10M-volume era): mature-chain pairs run 0.75–0.91 (Base–Arbitrum
+0.90, Base–Ethereum 0.85). Arc vs the others: 0.26 (Ink) to 0.50 (Base,
+Ethereum). A common market/weekday factor clearly exists to pool on, but
+Arc's loading on it is roughly half the mature chains' — consistent with
+launch-regime idiosyncrasy and/or thinner, noisier volume. Partial pooling
+should shrink Arc's slopes, not impose the panel's.
+
+## Weekday seasonality (median volume index, last 364d, 100 = median day)
+
+Saturday trough everywhere mature: Ethereum 57, Base 58, Optimism 60,
+Arbitrum 49, Ink 43; Sunday 59–71; weekdays ~100–119. Arc's weekday
+medians are not reported: over any window containing its ramp, trend
+confounds the weekday split.
+
+## Caveats
+
+- DefiLlama backfills pre-launch TVL (e.g. Base rows from 2022, Arc from
+  2026-03-02); the >$1M-volume start rule is a first-pass sample screen,
+  not a launch date.
+- TVL and stablecoin supply are USD-denominated stocks (repricing ≠ flows).
+- Fees are DefiLlama app+chain fees for the chain, not DEX-only.
+- No ETH/BTC returns, gas, or incentive variables yet — next columns to add
+  before any regression beyond seasonality.
