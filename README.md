@@ -1,31 +1,80 @@
 # Arc Health Index + DeFi activity analytics
 
-Seed repository for two related projects:
+Two related projects on the health and determinants of activity on
+"DeFi chains" — young EVM chains (Arc, Base, Ink, Robinhood) benchmarked
+against mature ones (Ethereum, Arbitrum, Optimism).
 
-1. **Arc Health Index** — a daily 0–100 composite of Arc chain growth/health
-   from DefiLlama data: TVL and USDC supply (stock metrics, 30d ratio),
-   DEX volume and protocol fees (flow metrics, 7d-smoothed). Complete UTC
-   days only; provisional prints are never treated as confirmed.
-2. **Cross-chain DeFi activity model** (planned) — predicting DEX volume/fee
-   fluctuations across Arc, Base, and Ink, benchmarked against an
-   own-history weekday-seasonality baseline.
+1. **Arc Health Index** — a daily 0–100 composite of Arc chain
+   growth/health: TVL and USDC supply (stock metrics, 30-day ratio),
+   DEX volume and protocol fees (flow metrics, 7-day smoothed).
+   Complete UTC days only; provisional prints are never treated as
+   confirmed. Live dashboard:
+   https://obafgkmrns123.github.io/arc-defi-analytics/
+2. **Cross-chain DeFi activity model** — panel econometrics of what
+   drives chain activity: common-factor loadings, macro-liquidity
+   covariates, and whether a young chain is coupled to the market-wide
+   rhythm or still in an idiosyncratic regime.
+
+**Start with [`RESEARCH_LOG.md`](RESEARCH_LOG.md)** — dated hypotheses,
+results, robustness checks, and corrections, including how the headline
+claim changed under scrutiny.
+
+## Headline result so far (with caveats)
+
+Over Sep 15–Dec 12, 2026 (n=89), the common factor explaining 82–88% of
+daily Δlog DEX-volume (USD) variance on mature chains explains only
+~26% of Arc's; Arc's loading is significantly below Base's under HAC,
+clustered, and block-bootstrap inference. **But** the mature-chain
+benchmark drops materially in physical units (throughput Mgas/s:
+Base R² 0.69, Ink 0.28, Optimism 0.07), and in physical tx/gas terms
+Arc is mid-pack (tx-count R² 0.46, gas-fee R² 0.67), not an outlier.
+Best current statement: Arc is idiosyncratic in USD DEX-volume terms,
+like-for-like; "uniquely uncoupled chain" is not supported. One
+launch-into-selloff regime; all results regime-conditional. Full
+derivation and restatements in the research log.
 
 ## Layout
 
-- `arc_index/compute_index.py` — compute the index for the latest complete day
-- `arc_index/compute_asof.py` — compute the index as of any complete UTC day
-  (backfill / QA against confirmed checkpoints)
-- `docs/arc-studio-package.md` — methodology, scoring, confirmed checkpoints
+- `RESEARCH_LOG.md` — research-design decisions, results, related work
+- `arc_index/` — Health Index computation (`compute_index.py`,
+  `compute_asof.py`, `update_series.py`), checkpoint-pinned tests
+- `dashboard/` — static dashboard (GitHub Pages), data in
+  `data/arc_index.json`
+- `panel/` — cross-chain panel builders and tests:
+  - `build_panel.py` — DefiLlama daily panel, seven chains
+    (TVL, DEX volume, fees, stablecoin supply)
+  - `build_macro.py` — macro block (TGA, ON RRP, VIX, DXY, HY, ETH/BTC)
+  - `build_growthepie.py` — growthepie physical/economics block
+    (throughput, active addresses, chain/app revenue, rent, profit)
+  - `build_isogram.py` — Isogram Arc physical activity
+    (tx count, USDC gas, active senders), locally archived
+  - `test_macro_loadings.py`, `bootstrap_loadings.py`,
+    `test_throughput_loadings.py`, `test_arc_physical_loadings.py`
+  - `PANEL_NOTES.md`, `MACRO_NOTES.md` — design, diagnostics, caveats
+- `docs/arc-studio-package.md` — Health Index methodology and
+  confirmed checkpoints
+
+Generated CSVs/JSON and API caches are not committed (regenerable via
+the builders); the Isogram archive is local state that must be backed
+up, since its API caps history at 90 days.
 
 ## Data sources
 
-- DefiLlama public API (key-free): chain TVL, stablecoin supply, DEX volume,
-  protocol fees.
-- Optional: Etherscan API v2 (chainid 5042) for transactions / new addresses;
-  needs a free API key, supplied via environment variable — never committed.
+- DefiLlama public API: chain TVL, stablecoin supply, DEX volume, fees.
+- growthepie public API (CC BY): L2 throughput, active addresses,
+  chain/app revenue, rent paid to L1, onchain profit. Arc not covered.
+- Isogram public API: Arc daily tx count, USDC gas paid, active
+  senders. Small third-party project, unaudited, not Circle-affiliated;
+  cross-checked against explorer/DefiLlama figures (see research log).
+- Macro: Treasury Fiscal Data (TGA), NY Fed (ON RRP), CBOE (VIX),
+  Yahoo Finance (ICE DXY, HYG proxy).
 
-## Caveats
+## Standing rules
 
-- DefiLlama's last daily bucket is partial while dated today; scripts drop it.
-- Figures printed within ~1h after UTC midnight can be provisional and revise;
-  QA only against confirmed checkpoints in the methodology doc.
+- Complete UTC days only; provisional prints never treated as confirmed.
+- Pre-state hypothesis and spec; report the full grid; discoveries by
+  searching are hypotheses for the next sample.
+- Robustness before belief: HAC/clustered errors and block bootstrap
+  where a claim rests on a t-statistic in a short sample.
+- Every figure labeled: metric, scope, period, share vs growth rate,
+  denominator. USD-denomination effects stated, not buried.

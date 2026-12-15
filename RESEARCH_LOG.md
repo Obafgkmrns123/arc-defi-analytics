@@ -186,3 +186,10 @@ DEX-volume composition), not a chain-wide trait. Caveats: shorter
 window (from Sep 29, post launch-spike), tx mix/spam differs across
 chains, Isogram unaudited. Rolling coupling R2 remains the maturation
 metric to watch; rerun builder before the 90-day cap bites in January.
+
+### 2026-12-14 — Isogram provenance correction
+Isogram is a solo pseudonymous project (GitHub only1angelnath, repo
+created 2026-09-22). Built for the Arc Mainnet Microgrants program
+(20 x 500 USDC, decisions by 2026-10-21) but not among the twenty
+winners listed by a participant; no Circle funding or vetting should
+be assumed. Data validation stands on cross-checks, not provenance.
