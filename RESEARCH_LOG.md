@@ -193,3 +193,145 @@ created 2026-09-22). Built for the Arc Mainnet Microgrants program
 (20 x 500 USDC, decisions by 2026-10-21) but not among the twenty
 winners listed by a participant; no Circle funding or vetting should
 be assumed. Data validation stands on cross-checks, not provenance.
+
+### 2026-12-15 — TVL-quality decomposition; DEX TVL explanatory test
+Hypothesis (user): much of small/newer-chain TVL is cash parked in
+low-risk venues inflating headline numbers. Method: DefiLlama
+category decomposition (snapshot, 7 chains), layering multiple =
+protocol-sum / chain TVL, curator+allocator and CEX shares, lending
+utilization (borrowed/supplied), end-use TVL (Lending+Dexs+
+Derivatives), top-protocol history Sep-Dec 2026.
+Findings (Dec 15 snapshot): layering Ink x2.67 (curator/allocator
+62% of protocol sum, DEX 3%), Arc x2.19 (CEX 35% — Binance wallets
+$428M, indexed from Oct 22; DEX 2%; stablecoin supply 3.4x chain
+TVL), Robinhood x1.78 (curator 35%, DEX 10%), Base x1.74 (DEX 9%,
+128 protocols >$1M vs Ink 8 / Arc 16). Ethereum x5.95 is mostly
+CEX-category exclusion from chain TVL, not comparable. Utilization
+contradicts pure parking on Ink: Tydro 79% borrowed/supplied
+($521M/$662M), Robinhood Morpho 62%, Base Morpho 56%/Aave 72%;
+Arc is the parked case: Morpho 25%, Aave V4 40%. History: Robinhood
+layering stable ~1.5-1.7, DEX share fell 16%->9% Sep-Dec; Arc
+layering rose 1.28 (Oct 1) -> 2.15 (Dec 10) on Binance CEX indexing,
+curator share fell; Ink history distorted by curator backfill.
+Verdict: parked/layered characterization holds for Arc (CEX +
+idle stablecoins + low utilization) and for Ink's *structure*
+(single-venue, curator pass-through) but not Ink utilization;
+Robinhood intermediate. Tydro TVL as INK pre-TGE indicator is
+largely Kraken-vault pass-through supply, though borrow demand is
+real (79%). Arc Health Index Capital leg overstates ecosystem
+capital: recommend (not implemented) ex-CEX / end-use variant or
+utilization-weighted TVL. Loadings: TVL-based specs inherit
+indexing events (Binance Oct 22) as spurious jumps.
+DEX TVL addendum: DEX TVL + share-of-end-use series built;
+turnover (vol/DEX TVL, median Sep15-Dec12) Base 1.32x/day,
+Robinhood ~1.7 recent, Arc 0.84, Arbitrum 0.78, OP 0.74,
+Ethereum 0.37, Ink 0.07 (window median; 0.52 last 7d — Nado ramp).
+Explanatory test (lagged dlog DEX TVL / DEX share level beyond
+common factor + dlog chain TVL + weekday, HAC, n~88): incremental
+R2 <=0.02 for volume everywhere except Ink +0.017 (coef negative);
+fees scattered significant coefs with mixed signs, dR2 <=0.065
+(Arbitrum). 28 cells, sign inconsistency = no reliable incremental
+explanatory power at daily frequency in this window. DEX share is
+a composition descriptor, not (yet) a model variable. Caveat:
+incentive-inflated LP TVL; DEX TVL coverage cap 25 protocols/chain.
+
+### 2026-12-15 — Candidate variables (user list) + pre-stated design: funding & equity/token proxies
+User candidate list (growth rates where appropriate): Circle and
+other tokenization/stablecoin equity prices (CRCL, Securitize),
+CEX equity prices (COIN, HOOD), CEX/DEX token prices (BNB, UNI,
+AERO), CEX/DEX fees and revenues, global liquidity (JGB yields,
+Japanese carry-trade proxy), US/JP/EU policy rates, crypto majors'
+funding rates, equity indexes, real rates, inflation-expectation
+indexes / TIPS breakevens. Muse comments: funding rates strongest
+(leverage/sentiment state variable, daily, external to any chain;
+endogenous to risk appetite, read as state not cause). Equity
+proxies cheap (Yahoo) with a sponsor-placebo design (Arc~CRCL,
+Base~COIN, Robinhood~HOOD vs other chains as placebos). UNI/AERO
+token prices endogenous (fees -> token value); lead-lag check only.
+Global-liquidity block: near-collinear at daily freq in one regime;
+belongs at weekly freq and/or as a single extracted factor; policy
+rates as meeting surprises, not levels. CEX fees quarterly/disclosed
+(weekly-monthly at best); venue-migration relative shares the
+interesting version. BNB EXCLUDED pending user decision: Nov 3
+Binance exclusion covered reporting; whether it extends to model
+covariates (cf. prediction-market data distinction) is unanswered.
+Gas-token idea (user): Arc gas = USDC, also major TVL/collateral/LP
+leg, near depeg-proof and immune to native-token volatility, vs
+ETH-gas reflexivity; Base reportedly moving to USDC gas. Candidate
+designs: (1) denomination variance decomposition (physical vs price
+component of fee/volume variance; Arc price component ~0 by
+construction), (2) ETH-vol interaction with stable-gas indicator
+(note Arc tail-coupling cuts against simple version), (3)
+pre-register Base USDC-gas switch as within-chain event study with
+Ethereum/Arbitrum controls, (4) cross-section stable-gas dummy
+weakest (one treated chain). Also composition reframing: stable
+gas may select payments/agent users over speculative trading.
+
+Pre-stated design, funding + equity/token proxies (wired first at
+user choice Dec 15; results in following entry):
+- Funding: daily BTC/ETH perp funding, keyless venues, no Binance
+  source. Hypothesis: lagged funding level/change predicts dlog DEX
+  volume/fees incrementally beyond LOO common factor + weekday
+  dummies (positive sign: leveraged longs -> spot flow); also
+  contemporaneous (state variable). Window Sep 15-Dec 12 2026,
+  HAC, all 7 chains, full grid incl nulls.
+- Equities CRCL/COIN/HOOD/SECZ (SECZ verified trading NYSE):
+  sponsor-placebo; hypothesis sponsor chain loads beyond common
+  factor more than placebo chains. Weekend alignment explicit:
+  trading-days-only primary, forward-fill sensitivity.
+- Tokens UNI/AERO: lead-lag both directions, endogenous check.
+
+### 2026-12-15 — Funding + equity/token proxies: results
+Data: OKX BTC/ETH USDT-swap funding (8h prints, daily mean
+annualized %; Hyperliquid rate-limited/incomplete at build, Bybit
+403; no Binance source; OKX history caps ~Sep 15 2026, exactly the
+window; BTC funding mean +4.5% ann, ETH +2.5%, both went negative
+in selloff). Equities Yahoo CRCL/COIN/HOOD/SECZ (SECZ Securitize
+Corp trades NYSE; full window). Tokens UNI/AERO DefiLlama coins.
+Specs as pre-stated above; window Sep 15-Dec 12, HAC, LOO factor +
+weekday baseline; funding 112 cells, equity 56 + ff sensitivity.
+Funding: lagged level/change essentially null incrementally
+(dR2 <= 0.012 volume; largest t: ETH-funding lagged level Ethereum/
+Optimism t~1.7, lagged change Base/OP t~2.2-2.5, dR2 <= 0.009).
+Contemporaneous ETH funding level positive where expected
+(Ethereum vol t=2.6, Arbitrum t=3.1, Ethereum fees t=2.9) but
+dR2 <= 0.03 — a co-moving state variable, not incremental signal
+beyond the common factor, which already absorbs it. Arc
+contemporaneous BTC funding change negative (t=-2.8, dR2=0.044):
+wrong sign vs hypothesis, one cell of 112, treat as noise/
+idiosyncrasy. Verdict: funding ON NOTICE — keep series wired
+(cheap, mechanism sound, contemporaneous state value), does not
+earn a place in daily specs this window; retest weekly / funding
+x OI if OI history found / longer sample.
+Equities sponsor-placebo: FAILS as sponsor design. Arc~CRCL
+contemporaneous beta -3.5 (t=-1.6, dR2=0.128 — largest dR2 in grid,
+wrong sign); Base~COIN null (t=0.2); Robinhood~HOOD +0.89 (t=2.4)
+but Robinhood loads as much on COIN (t=2.7) and CRCL (t=1.9), and
+Optimism (no sponsor) loads on all four (t=1.9-3.4). Pattern =
+common crypto-equity beta, not sponsor channel. Lagged equity
+returns null or sign-flipped (OP). Forward-fill sensitivity same
+conclusions. Verdict: DROP as daily explanatory variables; keep
+prices in panel for event/descriptive use. Caveat: contemporaneous
+US close partly after UTC day (look-ahead); lagged is cleaner and
+is null.
+Tokens: lagged AERO return predicts Base volume (beta 0.58,
+t=3.6, dR2=0.010, n=81; AERO series gaps) — endogenous momentum/
+common-shock artifact, not causal; lagged UNI mostly null (OP
+t=2.1). Reverse (volume -> next-day token return) weak/negative.
+Verdict: descriptive only, as pre-stated.
+Overall: none of the three blocks earns a place in daily specs in
+this one-regime window beyond the common factor. Series remain
+wired (build_proxies.py) for weekly/event use. BNB still excluded
+pending decision.
+
+Correction (same day, pre-push): build_proxies.py as first built had
+a write-once cache — re-running would have returned the Dec 15
+snapshot forever, so the funding series did NOT archive like
+Isogram despite being described that way in chat. Fixed before
+push: OKX prints merge into an append-only archive
+(panel/.cache/proxies/okx_<inst>_archive.json, seeded from the
+first build's page caches; 274 prints/swap, Sep 15–Dec 15 2026),
+other sources fetch fresh with cache as fallback only. Re-run
+verified: funding/UNI/AERO identical on overlap; only Dec 15
+partial-day equity prints moved. Builder must still run at least
+quarterly or prints aging out of OKX's ~3-month window are lost.

@@ -90,3 +90,41 @@ explorer.arc.io figure; Dec 7 active 6,483 / tx 355,526 vs DefiLlama
 snapshot 6,483 / 355,524; Dec 3 tx 560,730 / gas 5,715 USDC vs Echova
 560.73K / 5.72K. Arc physical loadings: RESEARCH_LOG.md 2026-12-14
 Isogram entry and test_arc_physical_loadings.py.
+
+## TVL-quality decomposition (2026-12-15)
+`build_tvl_quality.py` + `test_dex_tvl.py`. Snapshot decomposition is
+current-only (DefiLlama /protocols); history uses top protocols
+(>$10M now, cap 15/chain) chainTvls + historicalChainTvl, so
+historical layering multiples are top-protocol approximations, not
+full-universe. Chain TVL is DefiLlama's deduplicated figure and
+appears to exclude CEX-category TVL (CEX protocol sum exceeds chain
+TVL on Ethereum/OP/Arbitrum); protocol-sum double-counts curator/
+allocator pass-through into lending and rehypothecation within
+lending. End-use TVL = Lending+Dexs+Derivatives category sum (still
+double-counts borrowed-and-redeposited capital). Utilization =
+DefiLlama *-borrowed / supplied per venue-chain; USD AI Arbitrum
+prints 346% (definition mismatch, excluded from interpretation).
+Ink pre-Nov history is distorted: Veda/Sentora protocol histories
+backfill ~$1.7B against ~$150-200M chain TVL (x9-11), collapsing to
+x2.7 by Dec as chain TVL caught up — treat Ink layering history as
+indexing artifact, levels in Dec as usable. DEX TVL history from
+Dexs-category protocols >$1M (cap 25/chain); LP TVL may be
+incentive-inflated. Outputs gitignored: tvl_quality_*.csv/json,
+dex_tvl_daily.csv, dex_tvl_test_results.json.
+
+## Funding + equity/token proxies (2026-12-15)
+`build_proxies.py` + `test_proxies.py`; outputs gitignored
+(proxies_daily.csv, proxies_test_results.json), cache
+panel/.cache/proxies/. Funding: OKX BTC/ETH USDT-swap 8h prints,
+daily mean annualized % (rate x 3 x 365 x 100). OKX history caps
+~3 months (from 2026-09-15 at build) — rerun builder regularly or
+archive, same 90-day-cap discipline as Isogram. Hyperliquid
+attempted as second venue (rate-limited/incomplete Dec 15);
+builder averages it in if it responds. Binance not used (user
+exclusion; BNB covariate decision pending). No keyless OI history
+found, so no funding x OI. Equities Yahoo daily closes
+CRCL/COIN/HOOD/SECZ (SECZ = Securitize Corp, NYSE, trading, full
+window coverage). Tokens UNI/AERO DefiLlama coins daily prices
+(price only). Equity alignment: trading-days-only primary
+(contemporaneous US close partly after UTC day = look-ahead;
+lagged cleaner), forward-fill sensitivity in test.

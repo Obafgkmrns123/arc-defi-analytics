@@ -7,3 +7,11 @@ panel/growthepie_daily.csv
 panel/growthepie_loadings_results.json
 panel/isogram_daily.csv
 panel/isogram_loadings_results.json
+panel/tvl_quality_snapshot.csv
+panel/tvl_quality_history.csv
+panel/tvl_utilization.csv
+panel/tvl_quality_summary.json
+panel/dex_tvl_daily.csv
+panel/dex_tvl_test_results.json
+panel/proxies_daily.csv
+panel/proxies_test_results.json
