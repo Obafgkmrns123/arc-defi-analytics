@@ -335,3 +335,34 @@ other sources fetch fresh with cache as fallback only. Re-run
 verified: funding/UNI/AERO identical on overlap; only Dec 15
 partial-day equity prints moved. Builder must still run at least
 quarterly or prints aging out of OKX's ~3-month window are lost.
+
+### 2026-12-15 — BNB covariate decision
+User clarified: BNB price as a model covariate is fine. The Nov 3 Binance
+exclusion covers news/reporting/tracking surfaces, not price data used as a
+regression covariate (same distinction as Kalshi/Polymarket data, Dec 13).
+BNB to be added to proxies on next builder run; no Binance news coverage resumes.
+
+### 2026-12-16 — Candidate: tokenized-equity volume share (Base composition control)
+Coinbase launched 11 BlackRock iShares ETF-backed tokens on Base Dec 16, 2026
+(non-US only), and states tokenized stocks on Base now exceed $1B/week DEX
+volume (>$11B cumulative since Aug 2026, 200+ names). Against DefiLlama Base
+DEX volume $5.979B for the last 7 days (Dec 16), equity-token trading is
+roughly one-sixth (>16.7%, windows not exactly aligned) of Base DEX volume,
+and rising (cumulative average ~$0.7B/week). Hypothesis: composition shift
+attenuates Base's loading on the crypto common factor and imports
+equity-hours/weekend seasonality into Base's volume series — a channel the
+Dec 15 sponsor-equity price-proxy test could not capture, since this is
+actual equity volume inside the dependent variable. Data question before
+wiring: Coinbase figure is self-reported and routed partly through
+aggregators (0x, KyberSwap) as well as Aerodrome; need venue split and a
+daily series (tokenized-equity volume / total Base DEX volume) to make it a
+variable rather than a flag. Candidate only; not built. Sits alongside the
+gas-token denomination decomposition.
+
+### 2026-12-16 — Candidate: gold (user addition)
+Gold added to candidate list at user request. Channels: real-rates/dollar-hedge
+proxy overlapping the global-liquidity factor (DXY, breakevens), plus a distinct
+onchain channel — tokenized gold (PAXG/XAUT) as collateral, IAU token now trading
+on Base (Dec 16, 2026). Treatment: weekly-frequency factor block with the other
+liquidity variables, not daily specs. Oil discussed and not added (channel too
+thin beyond inflation/risk proxies already listed). Candidate only; not built.
