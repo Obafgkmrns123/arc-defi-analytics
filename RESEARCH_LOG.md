@@ -411,3 +411,40 @@ beta the common factor already absorbs (cf. Dec 15 equity-proxy
 failure). The 2026 weekly negative residual correlation is the one
 cell worth a pre-stated retest on a longer/post-2026 sample, not a
 finding. Results JSON gitignored (generated data local).
+
+### 2026-12-17 — Addendum: tokenized-equity composition control extends to Ink (xPO)
+
+Payward launched xPO Dec 17, 2026: tokenized private-company share
+offerings, initially on Ink, Solana, Ethereum, and X Layer, with the
+first three issuances via Kraken/xStocks Alliance partners in
+January 2027 targeting >$1B aggregate capital raised. Not available
+in the US or to US persons. Source: Payward press release, Dec 17.
+
+Panel implication: the Dec 16 tokenized-equity candidate was framed
+as a Base composition control because Base already has observed
+equity-token DEX volume (~one-sixth of Base DEX volume). xPO makes
+Ink a prospective second case, with a dated regime break (Jan 2027
+issuances) rather than a gradual share drift. The denominator is
+small: DefiLlama Ink DEX volume was $222.5M over the last 7 days
+(checked Dec 17, ~$31.8M/day average; Uniswap V4 ~$209.3M of it).
+
+Sensitivity, illustrative only (not a forecast): the >$1B target is
+primary capital raised across chains and partners, not Ink DEX
+volume, and primary issuance through Kraken may never print in
+DefiLlama DEX volume. But if secondary trading on Ink reached even
+1% / 5% / 10% of that $1B in a week ($10M / $50M / $100M), that
+would equal ~4.5% / ~22.5% / ~44.9% of Ink's current 7-day DEX
+volume — enough to move Ink's measured volume, its common-factor
+loading, and its weekday seasonality without any change in crypto
+DeFi activity.
+
+Data questions before wiring, now chain-specific:
+- Primary vs secondary: does xPO issuance settle onchain in a way
+  DefiLlama counts as DEX volume, or only secondary trades?
+- Venue split on Ink (which DEX/aggregator, if any) and the Ink
+  share of issuance vs Solana/Ethereum/X Layer.
+- Daily series needed per chain: tokenized-equity volume / total
+  chain DEX volume, Base observed, Ink from Jan 2027.
+
+Candidate extension only; not built. Pre-state the Jan 2027 break
+before the data arrives so the Ink test is not ex-post.
