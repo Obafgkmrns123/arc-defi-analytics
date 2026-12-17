@@ -366,3 +366,48 @@ onchain channel — tokenized gold (PAXG/XAUT) as collateral, IAU token now trad
 on Base (Dec 16, 2026). Treatment: weekly-frequency factor block with the other
 liquidity variables, not daily specs. Oil discussed and not added (channel too
 thin beyond inflation/risk proxies already listed). Candidate only; not built.
+
+### 2026-12-16 — Candidate: KBW Bank Index (BKX) (user addition) + quick correlation check
+User suggestion: BKX may convey overall credit conditions, and recently
+seems to move with crypto and maybe SaaS in response to AI's economic
+dominance / AI-related fears. Context: BKX ~22-25% below Aug 2026 peak
+(our pull: -24.6% Aug 14 -> Dec 15, vs SPX -11.5%, BKX/SPX -14.9%);
+reported drivers Fed hikes/slower loan growth, AI cyber-risk costs,
+AI-buildout credit exposure, AI agents eroding deposit stickiness
+(non-interest-bearing deposit franchise).
+Mechanisms / proposed forms: (1) credit-conditions proxy — BKX residual
+after SPX + 10y yield change, weekly (raw BKX is mostly market/rates
+beta); KRE (regionals) as purer deposit-franchise exposure. (2)
+AI-disruption beta — banks + SaaS are incumbents whose moat is interface
+friction/switching costs, which agents attack; crypto/DeFi opposite
+sign long-run (agents/stablecoins = DeFi distribution), positive
+short-run via risk-off. Sign flip across horizons is the testable bit.
+Quick check (panel/check_bkx_correlations.py; Yahoo ^BKX/KRE/BTC-USD/
+ETH-USD/IGV/WCLD/^GSPC/HYG/^TNX, equity trading days, crypto Fri->Mon
+spans weekend; descriptive, many pairs, no inference claimed):
+- Raw daily log-return corr BKX-BTC/ETH: panel window Sep 15-Dec 12
+  2026 +0.36/+0.35 (n=63); 2024-Jan->2026-Dec 15 +0.33/+0.34 (n=742);
+  2026 YTD +0.31/+0.25 (n=240). BKX-IGV daily +0.52 panel, +0.44 long,
+  +0.24 YTD; BKX-WCLD similar to IGV long (+0.44), lower YTD (+0.19).
+  BKX-SPX +0.70 long / +0.76 panel; BKX-HYG +0.60/+0.56.
+- Weekly (Fri-Fri) raw BKX-BTC/ETH: +0.18/+0.17 long (n=154), ~0.00/
+  -0.09 in 2026 YTD (n=50), +0.17/+0.16 panel (n=13, noise). BKX-IGV
+  weekly +0.37 long, +0.09 YTD.
+- BKX residual after SPX (adding dTNX changes little): daily corr vs
+  BTC/ETH/IGV ~0 long (+0.07/+0.04/-0.08), slightly negative panel
+  (-0.05/-0.13/-0.10); weekly residual 2026 YTD -0.26/-0.33/-0.36
+  (n=50) vs ~0 long. I.e. raw co-movement is common market beta; the
+  bank-specific component does NOT move with crypto daily, and in 2026
+  weekly it moved against crypto and SaaS.
+- Levels Aug 14 peak -> Dec 15: BKX -24.6%, KRE -22.3%, BTC -29.8%,
+  ETH -26.6%, SPX -11.5%, HYG -2.6%, IGV -7.2% (IGV/SPX +4.8%). Banks
+  and crypto fell together in levels; SaaS did not — IGV outperformed
+  SPX over the drawdown, so a joint bank+SaaS AI-disruption level story
+  is not in these prints (WCLD/IGV are broad software, not pure SaaS).
+Verdict: candidate only, not wired. If pursued: weekly BKX residual /
+BKX-SPX relative in the weekly factor block (with gold/global
+liquidity), KRE alongside; daily raw BKX would just re-import market
+beta the common factor already absorbs (cf. Dec 15 equity-proxy
+failure). The 2026 weekly negative residual correlation is the one
+cell worth a pre-stated retest on a longer/post-2026 sample, not a
+finding. Results JSON gitignored (generated data local).
