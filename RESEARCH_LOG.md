@@ -448,3 +448,29 @@ Data questions before wiring, now chain-specific:
 
 Candidate extension only; not built. Pre-state the Jan 2027 break
 before the data arrives so the Ink test is not ex-post.
+
+### 2026-12-18 — BNB covariate wired + placebo test of the AERO cell
+BNB added to build_proxies.py / test_proxies.py per the Dec 15 user
+decision (BNB price as covariate fine; Binance news exclusion
+unchanged; price from DefiLlama coins, no Binance source). Rebuild
+verified: BNB covers 89/89 days of the Sep 15-Dec 12 window and no
+existing window cell changed. Design stated before running: BNB has
+no sponsor chain in the panel, so it is a pure placebo for the
+Dec 15 token result (lagged AERO return -> Base volume, beta 0.58,
+t=3.6, dR2=0.010, n=81). Same specs, all seven chains, LOO factor +
+weekday baseline, HAC.
+Results: lagged BNB return -> Base volume beta 0.91 (t=3.0,
+dR2=0.006, n=89; BNB daily-return sd 3.2% vs AERO 5.8%, so betas
+are not directly comparable, dR2 is). Jointly, both survive
+(AERO beta 0.48, t=3.3; BNB beta 0.79, t=2.9; joint dR2=0.014,
+n=81). All other chains null for lagged BNB (|t|<=1.5). Split-half
+Base/BNB beta stable (1.07 / 1.04) though t is weaker in the first
+half; dropping the 5 largest |lagged BNB return| days leaves beta
+1.05, t=1.7. Verdict: the lagged-token-return result is a Base
+property (momentum / high-beta chain), not Aero-specific evidence;
+the Dec 15 descriptive-only verdict stands, now with the placebo
+run. Reverse direction: Ethereum volume -> next-day BNB return
+beta -0.048 (t=-4.2, dR2=0.064), same sign both halves, same
+direction as UNI/AERO leads (t=-2.1 each) — consistent with
+volume-spike mean reversion common across tokens; one cell in a
+large grid, descriptive only.

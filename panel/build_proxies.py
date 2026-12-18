@@ -9,8 +9,11 @@ exclusion). No OI history keyless -> no funding x OI.
 Equities: Yahoo chart API daily closes CRCL/COIN/HOOD/SECZ
 (SECZ = Securitize Corp, NYSE, trading). Trading days only in CSV;
 alignment handled in test.
-Tokens: DefiLlama coins API UNI/AERO daily prices (price only;
-supply definitions irrelevant here).
+Tokens: DefiLlama coins API UNI/AERO/BNB daily prices (price only;
+supply definitions irrelevant here). BNB added Dec 18 2026 per the
+user's Dec 15 decision: BNB price as a model covariate is fine; the
+Nov 3 Binance exclusion covers news/reporting, not price data. No
+Binance source is used for any series.
 Output: proxies_daily.csv (gitignored), cache panel/.cache/proxies/.
 OKX history caps at ~3 months, so funding prints are merge-archived
 in panel/.cache/proxies/okx_<inst>_archive.json (fundingTime -> rate,
@@ -151,6 +154,7 @@ def main():
         out[t.lower()] = yahoo(t)
     out["uni_usd"] = llama_coin("coingecko:uniswap")
     out["aero_usd"] = llama_coin("coingecko:aerodrome-finance")
+    out["bnb_usd"] = llama_coin("coingecko:binancecoin")
     df = pd.DataFrame(out).sort_index()
     df = df[df.index >= START]
     df.index.name = "date"

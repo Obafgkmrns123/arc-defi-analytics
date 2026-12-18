@@ -15,6 +15,13 @@ spans weekend). SECZ has no sponsor chain: all chains placebo /
 tokenization-beta check.
 Tokens UNI/AERO: lead-lag both directions vs Base/Aero-relevant
 activity (all chains for UNI; AERO vs Base + family proxy = Base).
+BNB (added Dec 18 2026, user-approved covariate Dec 15): same
+lead-lag specs, all chains. BNB has no sponsor chain in the panel
+(BSC is out of scope), so it is a pure placebo: if lagged BNB
+predicts chain volume the way lagged AERO predicted Base volume
+(beta 0.58, t=3.6, Dec 15), that result is common crypto-beta /
+momentum, not Aero-specific; if BNB is null, the AERO cell is
+slightly more specific (still endogenous, still descriptive).
 """
 import json
 import os
@@ -73,7 +80,7 @@ def main():
         # forward-fill sensitivity: calendar return, 0 on non-trading
         ff = prox.set_index("date")[t].ffill()
         prox[f"{t}_ret_ff"] = np.log(ff).diff().reindex(prox.date).values
-    for t in ["uni", "aero"]:
+    for t in ["uni", "aero", "bnb"]:
         s = prox.set_index("date")[f"{t}_usd"].dropna()
         ret = np.log(s).diff()
         prox[f"{t}_ret"] = ret.reindex(prox.date).values
@@ -109,6 +116,8 @@ def main():
             "vol|aero_ret_lag1": run(sub, "dlog_volume", ["aero_ret_lag1"]),
             "uni_ret_lead1|vol": run(sub, "uni_ret_lead1", ["dlog_volume"]),
             "aero_ret_lead1|vol": run(sub, "aero_ret_lead1", ["dlog_volume"]),
+            "vol|bnb_ret_lag1": run(sub, "dlog_volume", ["bnb_ret_lag1"]),
+            "bnb_ret_lead1|vol": run(sub, "bnb_ret_lead1", ["dlog_volume"]),
         }
     json.dump(results, open(os.path.join(HERE, "proxies_test_results.json"),
                             "w"), indent=1)
