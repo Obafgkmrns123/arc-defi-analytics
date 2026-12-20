@@ -239,6 +239,13 @@
    "capital": 55.0,
    "activity": 31.4,
    "monetization": 15.4
+  },
+  {
+   "date": "2026-12-19",
+   "composite": 35.0,
+   "capital": 54.4,
+   "activity": 31.6,
+   "monetization": 15.2
   }
  ]
 }
