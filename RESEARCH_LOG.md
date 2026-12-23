@@ -474,3 +474,40 @@ beta -0.048 (t=-4.2, dR2=0.064), same sign both halves, same
 direction as UNI/AERO leads (t=-2.1 each) — consistent with
 volume-spike mean reversion common across tokens; one cell in a
 large grid, descriptive only.
+
+### 2026-12-22 — Event marker pre-stated: Variational Omni migration, Arbitrum -> Arc
+
+Variational announced Dec 22, 2026 that Omni, its retail perps
+platform (live on Arbitrum since early 2025; RFQ model with a single
+in-house liquidity provider as counterparty, zero trading fees with
+spread/funding applying, 600+ crypto and TradFi markets, >50% of
+volume in TradFi, >$550B cumulative volume, >$1B dual-sided open
+interest, 140k+ lifetime accounts as of Dec 19), will move to Arc
+as its flagship retail trading venue. Circle is committing $300M
+($100M cash Series B investment in Variational Research plus up to
+$200M to a joint venture for an institutional platform, details
+2027; subject to closing conditions). New accounts begin settling
+on Arc "in the coming weeks"; existing users migrate positions and
+assets later. Expected scale: >$200M of USDC deposits/liquidity to
+Arc. Sources: Variational blog and joint Business Wire release,
+Dec 22; Circle 8-K terms via CoinDesk. Not available to US persons.
+
+Panel implication, stated before any migration prints arrive: this
+is a venue relocation, like Extended's Starknet -> Arc migration on
+2026-10-22 (carried ~$114-120M; Arc TVL stepped to a ~$635.9M ATH).
+Any resulting step-up in Arc TVL, DEX/perps volume, stablecoin
+supply, or Health Index components is one-time migration inflow,
+not organic activity growth, and must not be read as common-factor
+loading or seasonality.
+
+Pre-stated treatment: event dummy / exclusion flag for Arc series
+from settlement start through migration completion; exclude or
+dummy the migration window in loading/seasonality estimation and
+state the flag in any quotable result spanning it. Settlement
+start, completion date, and actual deposits arrived vs the >$200M
+expected to be recorded here when known; the flag is dropped once
+migration is complete and deposits have stabilized. No results
+claimed — marker only. Incumbent Arc perps venue Extended (~$78M
+TVL on Arc, $3.2B perp volume/30d as of Dec 22, DefiLlama) is the
+series to watch for competitive displacement vs halo effects; no
+exclusivity or Extended exit has been announced.
