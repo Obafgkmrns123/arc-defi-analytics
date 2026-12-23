@@ -511,3 +511,19 @@ claimed — marker only. Incumbent Arc perps venue Extended (~$78M
 TVL on Arc, $3.2B perp volume/30d as of Dec 22, DefiLlama) is the
 series to watch for competitive displacement vs halo effects; no
 exclusivity or Extended exit has been announced.
+
+Addendum, same day: the pre-stated treatment extends to the
+Arbitrum leg. Omni is ~$67.8B of perp volume/30d on Arbitrum,
+~93% of Arbitrum's ~$73.3B/30d perps total (DefiLlama, Dec 22),
+~21x Arc's entire ~$3.2B/30d perps total. The migration therefore
+breaks both legs in opposite directions: Arc perps/TVL/stablecoins
+step up while Arbitrum perps volume (and any USDC departing with
+it) steps down. Symmetric treatment: event dummy / exclusion flag
+for Arbitrum perps volume, TVL, and stablecoin supply over the same
+settlement-start-through-completion window; an Arbitrum step-down
+in that window is venue relocation, not organic decline. Without
+the Arbitrum flag, the two legs manufacture a spurious negative
+Arc-Arbitrum co-movement in any perps-inclusive activity measure
+and contaminate the common-factor comparison. Same end condition;
+actual Arbitrum departure to be recorded alongside Arc arrivals.
+No results claimed — marker only.
