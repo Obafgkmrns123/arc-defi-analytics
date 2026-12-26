@@ -7,14 +7,14 @@
    "composite": 54.8,
    "capital": 69.9,
    "activity": 46.6,
-   "monetization": 44.9
+   "monetization": 45.0
   },
   {
    "date": "2026-11-16",
    "composite": 55.2,
    "capital": 70.0,
    "activity": 48.3,
-   "monetization": 44.1
+   "monetization": 44.2
   },
   {
    "date": "2026-11-17",
@@ -63,7 +63,7 @@
    "composite": 53.6,
    "capital": 61.3,
    "activity": 61.1,
-   "monetization": 36.8
+   "monetization": 36.9
   },
   {
    "date": "2026-11-24",
@@ -95,7 +95,7 @@
   },
   {
    "date": "2026-11-28",
-   "composite": 44.1,
+   "composite": 44.2,
    "capital": 59.1,
    "activity": 47.4,
    "monetization": 22.9
@@ -112,77 +112,77 @@
    "composite": 43.5,
    "capital": 60.9,
    "activity": 41.7,
-   "monetization": 24.3
+   "monetization": 24.4
   },
   {
    "date": "2026-12-01",
    "composite": 44.5,
    "capital": 62.0,
    "activity": 41.6,
-   "monetization": 26.4
+   "monetization": 26.5
   },
   {
    "date": "2026-12-02",
-   "composite": 45.0,
+   "composite": 45.1,
    "capital": 63.2,
    "activity": 40.4,
-   "monetization": 27.7
+   "monetization": 28.0
   },
   {
    "date": "2026-12-03",
-   "composite": 52.6,
+   "composite": 52.7,
    "capital": 63.2,
    "activity": 57.2,
-   "monetization": 35.3
+   "monetization": 35.8
   },
   {
    "date": "2026-12-04",
-   "composite": 58.5,
+   "composite": 58.7,
    "capital": 57.7,
    "activity": 69.1,
-   "monetization": 48.8
+   "monetization": 49.3
   },
   {
    "date": "2026-12-05",
-   "composite": 62.6,
+   "composite": 62.8,
    "capital": 54.5,
    "activity": 77.3,
-   "monetization": 57.8
+   "monetization": 58.2
   },
   {
    "date": "2026-12-06",
-   "composite": 64.5,
+   "composite": 64.7,
    "capital": 56.8,
    "activity": 79.8,
-   "monetization": 58.5
+   "monetization": 59.0
   },
   {
    "date": "2026-12-07",
-   "composite": 63.9,
+   "composite": 64.1,
    "capital": 56.3,
    "activity": 81.4,
-   "monetization": 55.5
+   "monetization": 56.0
   },
   {
    "date": "2026-12-08",
-   "composite": 63.6,
+   "composite": 63.8,
    "capital": 56.9,
    "activity": 81.2,
-   "monetization": 54.1
+   "monetization": 54.5
   },
   {
    "date": "2026-12-09",
    "composite": 63.9,
    "capital": 57.0,
    "activity": 82.2,
-   "monetization": 53.7
+   "monetization": 53.9
   },
   {
    "date": "2026-12-10",
    "composite": 60.5,
    "capital": 57.8,
    "activity": 76.5,
-   "monetization": 47.6
+   "monetization": 47.7
   },
   {
    "date": "2026-12-11",
@@ -196,91 +196,98 @@
    "composite": 43.8,
    "capital": 55.9,
    "activity": 55.7,
-   "monetization": 17.4
+   "monetization": 17.3
   },
   {
    "date": "2026-12-13",
    "composite": 40.8,
    "capital": 54.9,
    "activity": 46.7,
-   "monetization": 18.0
+   "monetization": 17.9
   },
   {
    "date": "2026-12-14",
-   "composite": 38.7,
+   "composite": 38.6,
    "capital": 55.0,
    "activity": 39.9,
-   "monetization": 17.8
+   "monetization": 17.7
   },
   {
    "date": "2026-12-15",
-   "composite": 38.3,
+   "composite": 38.2,
    "capital": 55.6,
    "activity": 38.4,
-   "monetization": 17.4
+   "monetization": 17.3
   },
   {
    "date": "2026-12-16",
-   "composite": 36.8,
+   "composite": 36.7,
    "capital": 54.7,
    "activity": 34.8,
-   "monetization": 17.2
+   "monetization": 17.1
   },
   {
    "date": "2026-12-17",
-   "composite": 34.9,
+   "composite": 34.8,
    "capital": 53.1,
    "activity": 31.9,
-   "monetization": 16.0
+   "monetization": 15.9
   },
   {
    "date": "2026-12-18",
-   "composite": 35.3,
+   "composite": 35.2,
    "capital": 55.0,
    "activity": 31.4,
-   "monetization": 15.4
+   "monetization": 15.3
   },
   {
    "date": "2026-12-19",
    "composite": 35.0,
    "capital": 54.4,
    "activity": 31.6,
-   "monetization": 15.2
+   "monetization": 15.1
   },
   {
    "date": "2026-12-20",
    "composite": 34.8,
    "capital": 54.5,
    "activity": 32.1,
-   "monetization": 14.0
+   "monetization": 13.9
   },
   {
    "date": "2026-12-21",
    "composite": 34.6,
    "capital": 54.9,
    "activity": 30.4,
-   "monetization": 14.5
+   "monetization": 14.3
   },
   {
    "date": "2026-12-22",
    "composite": 35.0,
    "capital": 55.1,
    "activity": 30.6,
-   "monetization": 15.5
+   "monetization": 15.4
   },
   {
    "date": "2026-12-23",
-   "composite": 33.8,
+   "composite": 33.7,
    "capital": 54.1,
    "activity": 28.0,
-   "monetization": 15.1
+   "monetization": 15.0
   },
   {
    "date": "2026-12-24",
-   "composite": 35.1,
+   "composite": 35.0,
    "capital": 54.0,
    "activity": 29.8,
-   "monetization": 17.5
+   "monetization": 17.4
+  },
+  {
+   "date": "2026-12-25",
+   "composite": 33.8,
+   "capital": 51.6,
+   "activity": 28.4,
+   "monetization": 17.7
   }
  ]
 }
