@@ -527,3 +527,279 @@ Arc-Arbitrum co-movement in any perps-inclusive activity measure
 and contaminate the common-factor comparison. Same end condition;
 actual Arbitrum departure to be recorded alongside Arc arrivals.
 No results claimed — marker only.
+
+### 2026-12-31 — External review (work Copilot agent, Prompt 1) + surviving checks
+
+Source and scope: adversarial critique of the headline claim produced
+by an external model (Microsoft Copilot agent at the user's workplace)
+from README.md + the Prompt 1 text only; it did not review this log
+or the code, and its equations arrived as images that did not survive
+email extraction (argument readable without them). Prompts 2-5
+(process audit, next analyses, Health Index, code review) still
+pending. Ranked concerns: (1) mature-chain common factor may not be
+Arc's economic counterfactual — R2 gap can be pure idiosyncratic
+variance at identical loading; (2) USD volume mixes activity, asset
+prices, trading composition (stablecoin- vs ETH-denominated pairs);
+(3) leave-own-out factors differ by chain, so loadings not strictly
+comparable; benchmark-composition sensitivity; (4) n=89, one
+launch-into-selloff regime, no regime-level generalization; (5)
+inference fragility — clustering (if by chain, 7 clusters too few),
+block bootstrap within one regime, HAC bandwidth, and whether the
+factor is reconstructed inside bootstrap replications; (6) multiple
+comparisons — Arc-Base comparison is exploratory unless spec was
+pre-fixed. Single most informative check proposed: composition-
+adjusted (pair-class / constant-price) volume factor analysis.
+
+Disposition. Accepted for testing now (specs pre-stated below, before
+results): three-estimand reporting (loading, R2, residual variance);
+fixed reference-universe factor excluding both Arc and Base;
+leave-one-benchmark-chain-out sensitivity; HAC lag sensitivity
+3/7/14 on the loading difference; bootstrap code inspection;
+turnover (volume/DEX TVL) diagnostic. Accepted in principle,
+deferred pending data: composition decomposition — needs pair-level
+volume by asset class, DefiLlama chain aggregates cannot identify
+it; falsification rule preregistered now: if the composition-
+adjusted Base-Arc R2 gap remains >=75% of the original gap, the
+composition-only explanation is weakened; if it falls below 25% of
+the original, composition receives substantial support; intermediate
+is inconclusive; descriptive decomposition, not causal (composition
+is endogenous). Deferred: age-matched counterfactual (Base/Ink/
+Robinhood early periods) — calendar-time confounding plus historical
+pair/liquidity data needs; complementary evidence at best, revisit
+if composition data is sourced. Declined: Markov-switching /
+time-varying-parameter models at n=89 (reviewer agrees; model
+uncertainty exceeds information). Also accepted as framing:
+confirmatory vs exploratory separation — the Arc-Base USD-volume
+comparison is exploratory (spec evolved Dec 13-14); future windows
+(2027 data) are the confirmatory sample if specs are frozen now.
+
+Pre-stated specs for today's checks (panel/copilot_review_checks.py,
+local): window Sep 15-Dec 12, 2026 (n=89), y = daily dlog USD DEX
+volume, weekday dummies (Mon base). (a) Baseline leave-own-out mean
+factor, per chain: beta, R2, residual variance/SD. (b) Fixed factor
+= equal-weighted standardized dlog volume of {Ethereum, Arbitrum,
+Optimism, Ink, Robinhood} (window moments), Arc and Base; raw-mean
+variant as sensitivity. (c) Arc factor dropping one benchmark chain
+at a time. (d) Separate-regression Arc-Base beta difference, joint
+stacked-score Newey-West covariance, lags 3/7/14 (0 and NW94 lag 4
+shown for reference). (f) Turnover distribution by chain from
+dex_tvl_daily.csv, same window.
+
+Results. (a) Three estimands (beta / R2 / resid SD; y SD in parens):
+Ethereum 1.096 / 0.852 / 0.175 (0.436); Base 0.795 / 0.868 / 0.121
+(0.320); Arbitrum 1.366 / 0.878 / 0.181 (0.498); Optimism 0.813 /
+0.805 / 0.160 (0.348); Ink 1.255 / 0.655 / 0.391 (0.639); Arc 0.636 /
+0.259 / 0.384 (0.429); Robinhood 0.386 / 0.817 / 0.134 (0.300).
+Reviewer's mechanism is the story: Arc's residual variance (0.148)
+is ~10x Base's (0.015) and essentially Ink's (0.153), while its
+loading is only ~20% below Base's; Robinhood's loading (0.386) is
+far below Arc's yet R2 is 0.82 because its residual SD is small.
+The R2 contrast is predominantly an idiosyncratic-variance contrast,
+not a coupling contrast. (b) Fixed reference factor: Arc beta 0.282,
+R2 0.264; Base beta 0.347, R2 0.872 (standardized units; raw-mean
+variant Arc 0.588/0.246, Base 0.753/0.860, diff -0.165 vs LOO diff
+-0.159). R2 gap essentially unchanged (0.61); factor-construction
+comparability is not driving the result. (c) Leave-one-benchmark-out
+Arc beta range 0.562 (drop Robinhood) to 0.800 (drop Ink), R2
+0.235-0.317; dropping Ink — the other high-residual-variance chain —
+raises Arc's loading most, i.e. part of Arc's apparent decoupling is
+benchmark contamination by a fellow noisy young chain; no single
+benchmark chain overturns the R2 gap. (d) HAC: separate-regression
+diff -0.159, SE 0.128 (lag 0), 0.145 (3), 0.149 (4), 0.164 (7),
+0.198 (14); t -1.24 to -0.80 — NOT significant at any lag. The
+"significantly below Base" claim rests on the pooled interaction
+spec (diff -0.297, day-clustered SE 0.08, 89 date clusters — not
+chain clusters, answering concern 5A) which constrains weekday
+effects common across Arc/Base, and on the block bootstrap of the
+separate diff (95% CIs exclude 0 at 7/14-day blocks). HAC and
+bootstrap disagree on the separate diff; with residual SD 0.38 the
+loading difference is simply not precisely estimated in 89 days.
+Headline inference wording must say which spec carries significance.
+(e) Bootstrap code inspection: bootstrap_loadings.py recomputes the
+leave-own-out factor inside every replication (betas() builds loo
+from the resampled wide frame) — factor-construction uncertainty is
+included; no correction needed. (f) Turnover (median vol/DEX TVL):
+Robinhood 2.52, Base 1.32, Arc 0.84 (n=87, p90 1.77, max 4.87),
+Arbitrum 0.78, Optimism 0.74, Ethereum 0.37, Ink 0.07. Arc turnover
+is unremarkable vs mature chains; no wash-volume smoking gun at
+chain level (pair/pool concentration still untested).
+
+Verdict: headline survives only in weaker form. Defensible: in
+Sep 15-Dec 12, 2026, Arc's daily USD DEX-volume changes had far
+lower common-factor explanatory fit than Base's (R2 0.26 vs 0.87,
+robust to factor construction), driven mainly by ~10x residual
+variance; the loading difference (-0.16 separate, -0.30 pooled) is
+spec-dependent in significance (bootstrap/pooled-clustered yes,
+separate HAC no). Measure-specific (tx/gas mid-pack, Dec 14);
+composition, denomination, and maturity remain unresolved
+explanations, with the composition test preregistered above.
+README wording change proposed to user, not yet edited. Next:
+source pair-level volume composition (Arc/Base at minimum); freeze
+spec for 2027 confirmatory window; Prompts 2-5 replies when they
+arrive.
+
+### 2026-12-31 — External reviews (Prompts 2 and 5), P0/P1 code corrections, corrected bootstrap, frozen primary spec
+
+Prompt 2 (research-process audit; README + this log reviewed).
+Verdict: transparency strong, scientific judgment strong,
+specification discipline moderate, confirmatory credibility limited —
+"documenting specification searches does not eliminate the
+statistical consequences of searching." Five specification-search
+instances identified (physical-activity follow-up Dec 13-14; pooled
+vs separate weekday constraints, diff -0.297 vs -0.159; covariate
+families added after weak macro results, 112/56-cell grids; BNB
+placebo selected after the AERO result; TVL-quality index revision
+after inspecting data), each characterized as constructive but
+still post-result, hence exploratory. Nulls are reported with near
+equal prominence in this log, less so in the README, which still
+centers the USD-volume finding; three parallel findings (USD /
+physical / covariates) plus a results matrix recommended. Single
+highest-value pre-commitment: freeze a primary spec and evaluate
+prospectively (adopted below). Governance recommendations (spec
+IDs, specification ledger, Benjamini-Hochberg / Holm controls,
+DATA/CODE/MODEL/HYPOTHESIS/VALIDATION entry labels, predetermined
+placebo sets): accepted in principle, deferred as bookkeeping
+behind the frozen spec and corrected inference; spec ID adopted
+for the frozen primary below.
+
+Prompt 5 (static code review of build_panel.py,
+test_macro_loadings.py, bootstrap_loadings.py; no code executed by
+reviewer). Findings verified against the code and data here before
+fixing. P0: bootstrap weekday misalignment — resampled blocks were
+relabeled with the original calendar index, so weekday dummies came
+from the destination slot, not the sampled observation. P1:
+missing-date log changes mislabeled as one-day; weekly aggregation
+admitted incomplete weeks; leave-own-out factor silently averaged
+whichever chains were present (skipna mean); bootstrap CIs
+vulnerable under nonstationarity. P2: macro publication timing,
+silent sample changes across specs, pooled regression without
+matched dates, OLS normal-equation inversion without rank checks,
+partial-day confirmation lag. P3: stablecoin API failures silently
+suppressed. Additional: no duplicate-date validation; factor
+reconstruction inside bootstrap replications confirmed correct.
+
+Fixes applied locally 2026-12-31 (no push; original results files
+preserved byte-identical, corrected bootstrap written to
+panel/bootstrap_results_corrected.json; regression tests in
+panel/test_corrections.py, 6/6 pass):
+- P0: betas() takes weekdays explicitly; resampled observations
+  carry their original weekday controls. Test:
+  test_bootstrap_weekday_alignment (identity resample reproduces
+  point estimate; corrected differs from slot-weekday assignment).
+- P1a: dlog is nonmissing only when the prior calendar day is
+  present — in build_panel.py (prev date tracked) and recomputed
+  from levels in test_macro_loadings.load() so older CSV vintages
+  are not trusted. Window impact: none (623/623 cells unchanged,
+  max |diff| 5e-16; Sep 15-Dec 12 has no missing days). Full
+  history: 10 cells lose a dlog (Arc Jun 2026 x5, Ink 2025 x2,
+  Robinhood Jun 2026 x3; zero/gap-adjacent).
+- P1b: weekly volume buckets require exactly 7 daily observations
+  (complete_weekly_volume); weekly log change NaN unless both
+  adjacent weeks complete. Common-window weekly n unchanged at 12
+  (below the 15-week guard, still no weekly estimates quoted).
+- P1c: LOO factor fixed constituents, skipna=False — all other six
+  chains required. Window impact: 0 factor days lost for Arc/Base
+  (89/89). Full history: factor defined only in the all-chains era
+  (Arc 175, Base 173 days vs 2,962 skipna days back to 2017) —
+  pre-Arc "full sample" LOO specs are therefore not rerun under
+  the fixed factor; they remain historical descriptive output in
+  the preserved macro_loadings_results.json, not comparable specs.
+- Phase 1: pooled Arc-Base regression on matched dates only
+  (both chains valid same day, asserted). Window was already
+  fully matched: 89 dates, n=178, estimate unchanged (diff
+  -0.297, day-clustered SE 0.081, t=-3.66).
+- P1 nonstationarity sensitivity added to corrected bootstrap:
+  noncircular 7/14-day and circular 21-day blocks.
+
+Corrected results (same window, seed, and draw sequence as the
+original primary runs, so only the correction changes): point
+estimates unchanged — Arc beta 0.636, Base 0.795, diff -0.159.
+Bootstrap diff SE 0.108 -> 0.177 (7-day) and 0.128 -> 0.203
+(14-day); 95% percentile CIs [-0.50,-0.09] -> [-0.56,+0.11]
+(P(diff>=0)=0.174) and [-0.53,-0.04] -> [-0.64,+0.15]
+(P=0.199). Sensitivities agree: noncircular 7 [-0.49,+0.12],
+noncircular 14 [-0.59,+0.18], circular 21 [-0.64,+0.17]. THE
+CORRECTED BOOTSTRAP NO LONGER EXCLUDES ZERO at either block
+length. Diagnosis of the original error's direction: scrambled
+weekday dummies absorb almost no weekday effect, so the original
+bootstrap was effectively estimating the no-weekday-controls
+estimand (point diff -0.300, bootstrap mean -0.297, CI matching
+the original), not the weekday-controlled separate-regression
+diff -0.159 it was cited for. Combined inference picture for the
+separate-regression diff -0.159: HAC lags 3/7/14 not significant
+(t -1.24 to -0.80, earlier entry), corrected bootstrap not
+significant, pooled common-weekday spec significant (-0.297,
+t=-3.66) but estimates a different, weekday-constrained quantity.
+There is currently NO inference procedure under which the
+weekday-controlled separate loading difference is significant.
+What survives: the R2 / residual-variance contrast (0.26 vs 0.87;
+resid var ~10x) as a descriptive, measure-specific fact about
+this window. The loading-difference claim is downgraded to
+unresolved / not precisely estimated at n=89.
+
+Remaining P2/P3 dispositions, deferred with reasons: macro
+publication-timing alignment (release timestamps) — macro specs
+are null/descriptive and not headline-bearing; do before any
+predictive macro claim. Silent sample changes across specs —
+report n/window per spec (already in results JSON); matched-
+sample incremental-R2 comparisons required before quoting any
+macro incremental power. OLS QR/SVD + rank checks and statsmodels
+cross-check — design matrices here are small and full rank;
+do with the frozen-spec implementation. Partial-day confirmation
+lag + vintage hashing — operational; adopt before the 2027
+confirmatory pull. Stablecoin failure reporting and duplicate-
+date validation — data-quality; adopt in builder before next
+panel rebuild. None of these can change the corrected headline
+inference above; all are prerequisites for confirmatory work.
+
+Frozen primary specification CF-USD-ARCBASE-001 (preregistered
+2026-12-31, before examining 2027 evaluation data; 2026 window is
+exploratory/training, 2027 window is confirmatory). Question:
+does Arc exhibit lower common-factor exposure than Base in daily
+USD DEX-volume changes? Dependent variable: dlog USD DEX volume,
+calendar-adjacent only; zero/invalid/missing volume = missing.
+Factor: equal-weighted mean of standardized dlog volume of
+{Ethereum, Arbitrum, Optimism} (excludes Arc and Base),
+standardization frozen from training window Sep 15-Dec 12, 2026
+(mean, sd ddof=1): Ethereum (-0.007155, 0.435567), Arbitrum
+(-0.014162, 0.498159), Optimism (-0.014364, 0.348411). All three
+constituents required each day. Regressions separate by chain
+(Arc, Base) on matched dates (both chains + factor valid),
+weekday dummies Mon base. Primary estimand: beta_Arc - beta_Base;
+H0 diff = 0 vs two-sided alternative, directional claim only if
+estimate negative. Primary inference: paired circular moving-
+block bootstrap, 7-day blocks, 5,000 reps, chains resampled
+together, factor recomputed per replication, weekday controls
+travel with observations; reject at 5% iff the two-sided 95%
+percentile CI excludes 0. HAC lags 3/7/14 reported as sensitivity,
+never substituted post hoc. Evaluation sample: first 89 included
+complete days on/after 2027-01-01. Omni migration exclusion
+(pre-defined, both legs): exclude dates from the first documented
+Omni settlement on Arc through 14 days after documented migration
+completion / deposit stabilization (Arbitrum leg same window);
+excluded days do not count toward the 89; sensitivity with event
+dummy reported but does not replace the primary. Decision rule:
+prospective support only if diff < 0, primary CI excludes 0, and
+the result is not driven by the migration window (excluded in
+primary by construction); otherwise the loading claim remains
+exploratory/unresolved. Secondary (prespecified, cannot replace
+primary): R2 gap, residual-variance ratio, tx-count and gas-fee
+loadings, composition-adjusted volume if pair data sourced
+(falsification rule in Prompt 1 entry). Any deviation from this
+spec in the confirmatory window must be logged as a deviation,
+with the frozen-spec result reported regardless.
+
+README wording: update proposed to user, not edited. Proposed
+headline: "Over Sep 15-Dec 12, 2026 (n=89), Arc's daily USD
+DEX-volume changes had far lower common-factor explanatory fit
+than Base's (R2 0.26 vs 0.87), driven mainly by ~10x residual
+variance rather than a proportionally lower loading (beta 0.64
+vs 0.80). The loading difference (-0.16) is not statistically
+significant under weekday-controlled inference (HAC and corrected
+block bootstrap both include zero; an earlier bootstrap CI
+excluding zero was withdrawn 2026-12-31 after an external code
+review found weekday misalignment in resampling). In physical
+tx/gas terms Arc is mid-pack. Composition, denomination, and
+chain maturity remain unresolved explanations; a frozen primary
+spec (CF-USD-ARCBASE-001) will be evaluated on 2027 data.
+Exploratory, one launch-into-selloff regime."

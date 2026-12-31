@@ -1,0 +1,220 @@
+{
+ "window": [
+  "2026-09-15",
+  "2026-12-12"
+ ],
+ "n": 89,
+ "a_three_estimands_loo": {
+  "Ethereum": {
+   "beta": 1.096,
+   "r2": 0.852,
+   "resid_var": 0.0305,
+   "resid_sd": 0.175,
+   "y_sd": 0.436,
+   "factor_sd": 0.36
+  },
+  "Base": {
+   "beta": 0.795,
+   "r2": 0.868,
+   "resid_var": 0.0147,
+   "resid_sd": 0.121,
+   "y_sd": 0.32,
+   "factor_sd": 0.376
+  },
+  "Arbitrum": {
+   "beta": 1.366,
+   "r2": 0.878,
+   "resid_var": 0.0329,
+   "resid_sd": 0.181,
+   "y_sd": 0.498,
+   "factor_sd": 0.348
+  },
+  "Optimism": {
+   "beta": 0.813,
+   "r2": 0.805,
+   "resid_var": 0.0257,
+   "resid_sd": 0.16,
+   "y_sd": 0.348,
+   "factor_sd": 0.373
+  },
+  "Ink": {
+   "beta": 1.255,
+   "r2": 0.655,
+   "resid_var": 0.1529,
+   "resid_sd": 0.391,
+   "y_sd": 0.639,
+   "factor_sd": 0.337
+  },
+  "Arc": {
+   "beta": 0.636,
+   "r2": 0.259,
+   "resid_var": 0.1478,
+   "resid_sd": 0.384,
+   "y_sd": 0.429,
+   "factor_sd": 0.389
+  },
+  "Robinhood": {
+   "beta": 0.386,
+   "r2": 0.817,
+   "resid_var": 0.0179,
+   "resid_sd": 0.134,
+   "y_sd": 0.3,
+   "factor_sd": 0.384
+  }
+ },
+ "b_fixed_factor_standardized": {
+  "Arc": {
+   "beta": 0.282,
+   "r2": 0.264,
+   "resid_sd": 0.383
+  },
+  "Base": {
+   "beta": 0.347,
+   "r2": 0.872,
+   "resid_sd": 0.119
+  },
+  "diff_beta": -0.065,
+  "r2_gap_base_minus_arc": 0.608
+ },
+ "b_fixed_factor_raw_mean": {
+  "Arc": {
+   "beta": 0.588,
+   "r2": 0.246,
+   "resid_sd": 0.388
+  },
+  "Base": {
+   "beta": 0.753,
+   "r2": 0.86,
+   "resid_sd": 0.125
+  },
+  "diff_beta": -0.165,
+  "r2_gap_base_minus_arc": 0.614
+ },
+ "c_arc_leave_one_benchmark_out": {
+  "Ethereum": {
+   "beta": 0.595,
+   "r2": 0.235
+  },
+  "Base": {
+   "beta": 0.588,
+   "r2": 0.246
+  },
+  "Arbitrum": {
+   "beta": 0.642,
+   "r2": 0.244
+  },
+  "Optimism": {
+   "beta": 0.612,
+   "r2": 0.257
+  },
+  "Ink": {
+   "beta": 0.8,
+   "r2": 0.317
+  },
+  "Robinhood": {
+   "beta": 0.562,
+   "r2": 0.254
+  }
+ },
+ "d_hac_diff": {
+  "diff": -0.159,
+  "lag_0": {
+   "se_diff": 0.128,
+   "t": -1.24,
+   "ci95": [
+    -0.41,
+    0.093
+   ]
+  },
+  "lag_3": {
+   "se_diff": 0.145,
+   "t": -1.09,
+   "ci95": [
+    -0.443,
+    0.126
+   ]
+  },
+  "lag_4": {
+   "se_diff": 0.149,
+   "t": -1.07,
+   "ci95": [
+    -0.451,
+    0.133
+   ]
+  },
+  "lag_7": {
+   "se_diff": 0.164,
+   "t": -0.97,
+   "ci95": [
+    -0.481,
+    0.163
+   ]
+  },
+  "lag_14": {
+   "se_diff": 0.198,
+   "t": -0.8,
+   "ci95": [
+    -0.546,
+    0.229
+   ]
+  }
+ },
+ "f_turnover_vol_over_dex_tvl": {
+  "Ethereum": {
+   "n": 89,
+   "median": 0.372,
+   "p25": 0.283,
+   "p75": 0.5,
+   "p90": 0.661,
+   "max": 1.735
+  },
+  "Base": {
+   "n": 89,
+   "median": 1.322,
+   "p25": 1.008,
+   "p75": 1.56,
+   "p90": 1.769,
+   "max": 3.633
+  },
+  "Arbitrum": {
+   "n": 89,
+   "median": 0.784,
+   "p25": 0.635,
+   "p75": 1.015,
+   "p90": 1.436,
+   "max": 3.303
+  },
+  "Optimism": {
+   "n": 89,
+   "median": 0.736,
+   "p25": 0.555,
+   "p75": 0.861,
+   "p90": 1.039,
+   "max": 2.089
+  },
+  "Ink": {
+   "n": 89,
+   "median": 0.066,
+   "p25": 0.037,
+   "p75": 0.093,
+   "p90": 0.158,
+   "max": 1.891
+  },
+  "Arc": {
+   "n": 87,
+   "median": 0.836,
+   "p25": 0.57,
+   "p75": 1.085,
+   "p90": 1.771,
+   "max": 4.865
+  },
+  "Robinhood": {
+   "n": 89,
+   "median": 2.519,
+   "p25": 2.008,
+   "p75": 3.403,
+   "p90": 4.256,
+   "max": 5.942
+  }
+ }
+}

@@ -21,17 +21,25 @@ claim changed under scrutiny.
 
 ## Headline result so far (with caveats)
 
-Over Sep 15–Dec 12, 2026 (n=89), the common factor explaining 82–88% of
-daily Δlog DEX-volume (USD) variance on mature chains explains only
-~26% of Arc's; Arc's loading is significantly below Base's under HAC,
-clustered, and block-bootstrap inference. **But** the mature-chain
-benchmark drops materially in physical units (throughput Mgas/s:
-Base R² 0.69, Ink 0.28, Optimism 0.07), and in physical tx/gas terms
-Arc is mid-pack (tx-count R² 0.46, gas-fee R² 0.67), not an outlier.
-Best current statement: Arc is idiosyncratic in USD DEX-volume terms,
-like-for-like; "uniquely uncoupled chain" is not supported. One
-launch-into-selloff regime; all results regime-conditional. Full
-derivation and restatements in the research log.
+Over Sep 15–Dec 12, 2026 (n=89), Arc's daily USD DEX-volume changes
+had far lower common-factor explanatory fit than Base's (R² 0.26 vs
+0.87; mature chains 0.82–0.88), driven mainly by ~10× residual
+variance rather than a proportionally lower loading (β 0.64 vs 0.80).
+The loading difference (−0.16) is not statistically significant under
+weekday-controlled inference (HAC and corrected block bootstrap both
+include zero; an earlier bootstrap CI excluding zero was withdrawn
+2026-12-31 after an external code review found weekday misalignment
+in resampling). In physical tx/gas terms Arc is mid-pack (tx-count
+R² 0.46, gas-fee R² 0.67), and the mature-chain benchmark itself
+drops materially in physical units (throughput Mgas/s: Base R² 0.69,
+Ink 0.28, Optimism 0.07) — "uniquely uncoupled chain" is not
+supported. Tested macro/funding/equity/token covariates add little
+reliable incremental explanatory power in this daily sample.
+Composition, denomination, and chain maturity remain unresolved
+explanations; a frozen primary spec (CF-USD-ARCBASE-001) will be
+evaluated on 2027 data. Exploratory, one launch-into-selloff regime;
+all results regime-conditional. Full derivation, corrections, and
+restatements in the research log.
 
 ## Layout
 

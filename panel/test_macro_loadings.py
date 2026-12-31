@@ -17,6 +17,19 @@ Pooled Arc+Base interaction with day-clustered SEs tests beta difference.
 Weekly aggregation for TGA/liquidity (daily dTGA is tax-date noisy).
 
 Inputs: chain_panel.csv, macro_daily.csv (same dir). Stdlib+numpy+pandas.
+
+Corrections 2026-12-31 (external code review, Prompt 5):
+- dlog columns are recomputed from levels in load() and are nonmissing
+  only when the prior calendar day is present (P1a); stored CSV values
+  from older builder vintages are not trusted.
+- The leave-own-out factor has a FIXED constituent set: all other six
+  chains must be present that day (skipna=False), else NaN (P1c).
+  Previously it averaged whichever chains were available.
+- Weekly volume buckets require exactly 7 daily observations; the
+  weekly log change is NaN unless both adjacent weeks are complete
+  (P1b).
+- Pooled Arc-Base regression uses matched dates only: a date enters
+  only if both chains have valid y and factor (Phase 1).
 """
 import json
 import os
@@ -64,9 +77,63 @@ def ols(y, X, names, hac_lag=None, clusters=None):
             "t": dict(zip(names, (beta / se).round(2)))}
 
 
+def recompute_dlogs(panel):
+    """Recompute 1d log changes from levels, calendar-adjacent only.
+
+    A change is nonmissing only when the same chain has a positive
+    level exactly one calendar day earlier (Prompt 5 P1a).
+    """
+    panel = panel.sort_values(["chain", "date"]).copy()
+    for level, col in [("tvl_usd", "dlog_tvl"),
+                       ("dex_volume_usd", "dlog_volume"),
+                       ("fees_usd", "dlog_fees")]:
+        if level not in panel.columns:
+            continue
+        prev = panel.groupby("chain")[level].shift(1)
+        gap = panel.groupby("chain")["date"].diff().dt.days
+        valid = (gap == 1) & (panel[level] > 0) & (prev > 0)
+        ratio = (panel[level] / prev).where(valid)
+        panel[col] = np.log(ratio)
+    return panel
+
+
+def loo_factor(wide, chain):
+    """Leave-own-out factor with fixed constituents (Prompt 5 P1c).
+
+    Mean of the other six chains' dlog volume; NaN on any day a
+    constituent is missing (skipna=False), so the factor is always
+    the same cross-sectional portfolio.
+    """
+    wide = wide.reindex(columns=CHAINS)
+    others = [c for c in CHAINS if c != chain]
+    return wide[others].mean(axis=1, skipna=False)
+
+
+def complete_weekly_volume(series):
+    """Mon-Sun weekly volume sum, complete weeks only (Prompt 5 P1b).
+
+    A bucket is kept only with exactly 7 daily observations; partial
+    buckets (window edges, missing days, truncated final week) are
+    NaN, which also NaNs the adjacent weekly log changes.
+    """
+    agg = series.resample("W-SUN").agg(["sum", "count"])
+    return agg["sum"].where(agg["count"] == 7)
+
+
+def matched_dates(df, chains=("Arc", "Base")):
+    """Dates on which every listed chain has valid y and loo_factor."""
+    valid = (df.assign(valid=df.y.notna() & df.loo_factor.notna())
+             .pivot(index="date", columns="chain", values="valid"))
+    for c in chains:
+        if c not in valid.columns:
+            valid[c] = False
+    return valid.index[valid[list(chains)].fillna(False).all(axis=1)]
+
+
 def load():
     panel = pd.read_csv(os.path.join(HERE, "chain_panel.csv"),
                         parse_dates=["date"])
+    panel = recompute_dlogs(panel)
     panel = panel[panel.date <= COMMON[1]]
     macro = pd.read_csv(os.path.join(HERE, "macro_daily.csv"),
                         parse_dates=["date"]).sort_values("date")
@@ -90,9 +157,7 @@ def load():
     macro["btc_ret"] = chg("btc_usd", log=True)
     # leave-own-out common factor per chain-date
     wide = panel.pivot(index="date", columns="chain", values="dlog_volume")
-    loo = {}
-    for c in wide.columns:
-        loo[c] = wide.drop(columns=[c]).mean(axis=1, skipna=True)
+    loo = {c: loo_factor(wide, c) for c in CHAINS}
     panel["loo_factor"] = [loo[c].get(d, np.nan)
                            for c, d in zip(panel.chain, panel.date)]
     df = panel.merge(macro, on="date", how="left")
@@ -139,7 +204,10 @@ def pooled_arc_base(df):
     d = df[df.chain.isin(["Arc", "Base"])
            & (df.date >= COMMON[0]) & (df.date <= COMMON[1])].copy()
     d["y"] = d.dlog_volume
-    d = d.dropna(subset=["y", "loo_factor"])
+    # matched dates only (Prompt 5 Phase 1): both chains valid same day
+    keep = matched_dates(d)
+    d = d[d.date.isin(keep)].dropna(subset=["y", "loo_factor"])
+    assert (d.groupby("date").chain.nunique() == 2).all()
     arc = (d.chain == "Arc").astype(float).values
     X = [np.ones(len(d)), arc, d.loo_factor.values,
          d.loo_factor.values * arc]
@@ -149,8 +217,10 @@ def pooled_arc_base(df):
         names.append(f"dow{dow}")
     res = ols(d.y.values, np.column_stack(X), names,
               clusters=d.date.astype(str).values)
+    res["matched_dates"] = int(d.date.nunique())
     res["note"] = ("loo_x_arc = Arc beta minus Base beta; day-clustered SEs "
-                   "(89 clusters); Base beta = loo_factor coef")
+                   f"({d.date.nunique()} matched-date clusters); "
+                   "Base beta = loo_factor coef; common weekday effects")
     return res
 
 
@@ -165,8 +235,8 @@ def weekly(df):
     out = {}
     for chain in CHAINS:
         d = df[df.chain == chain].set_index("date").sort_index()
-        vol_wk = d.dex_volume_usd.resample("W-SUN").sum()
-        y = np.log(vol_wk[vol_wk > 0]).diff().rename("y")
+        vol_wk = complete_weekly_volume(d.dex_volume_usd)
+        y = np.log(vol_wk.where(vol_wk > 0)).diff().rename("y")
         dd = pd.concat([y, wk_macro], axis=1).dropna()
         for label, sub in [("common", dd.loc["2026-09-15":"2026-12-12"]),
                            ("full", dd)]:
